@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Web</title>
+</head>
+<body>
+    <form action="/ascii-art" method = "post">
+        <input name="text" placeholder="input here">
+        <br>
+        <input type="radio" name="banner" value="shadow" id="shadow">
+        <label for="shadow">Shadow</label>
+        <input type="radio" name="banner" value="standard" id="standard">
+        <label for="standard">Standard</label>
+        <input type="radio" name="banner" value="thinkertoy" id="thinkertoy">
+        <label for="thinkertoy">Thinkertoy</label>
+        <br>
+        <button  type="submit">Generate</button>
+    </form>
+    {{if .Result}}
+    <pre>
+        {{ .Result}}
+    </pre>
+    <a href="http://localhost:8080/ascii-art-switch?text={{.Text}}&banner=standard" class="active">Standard</a>
+    <a href="http://localhost:8080/ascii-art-switch?text={{.Text}}&banner=shadow" class="active">Shadow</a>
+    <a href="http://localhost:8080/ascii-art-switch?text={{.Text}}&banner=thinkertoy" class="active">Thinkertoy</a>
+    {{end}}
+</body>
+</html>
